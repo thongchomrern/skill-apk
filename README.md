@@ -3,8 +3,8 @@
 កម្មវិធីបំបែកវីដេអូ ឬលីង **Facebook / YouTube / TikTok** ទៅជា **Video Creation Skill** (Blueprint, AI Prompts សម្រាប់ Veo / Kling / Runway, `SKILL.md`, Script & Voiceover ខ្មែរ, `.SRT` សម្រាប់ CapCut)។
 
 - **អ្នកបង្កើត:** ថុង ចំរើន · `098676781`
-- **កំណែចុងក្រោយ:** `v1.2.2 (Build 7)` · Android 7.0 – 15 (`minSdk 24`, `targetSdk 35`)
-- **ទាញយក APK ផ្ទាល់:** [VideoSkill-Studio.apk (v1.2.2)](https://github.com/thongchomrern/skill-apk/releases/download/v1.2.2/VideoSkill-Studio.apk)
+- **កំណែចុងក្រោយ:** `v1.3.0 (Build 8)` · Android 7.0 – 15 (`minSdk 24`, `targetSdk 35`)
+- **ទាញយក APK ផ្ទាល់:** [VideoSkill-Studio.apk (v1.3.0)](https://github.com/thongchomrern/skill-apk/releases/download/v1.3.0/VideoSkill-Studio.apk)
 - **ទំព័រ Releases ទាំងអស់:** [github.com/thongchomrern/skill-apk/releases](https://github.com/thongchomrern/skill-apk/releases)
 
 ## មុខងារសំខាន់ៗ
@@ -16,6 +16,6 @@
 - **Backup & Restore (`.json`):** រក្សាទុក Skills និងគម្រោងទាំងអស់មិនឲ្យបាត់។
 
 ## របៀបដំឡើងលើទូរសព្ទ Android
-1. ចុចទាញយក **[VideoSkill-Studio.apk](https://github.com/thongchomrern/skill-apk/releases/download/v1.2.2/VideoSkill-Studio.apk)**
+1. ចុចទាញយក **[VideoSkill-Studio.apk](https://github.com/thongchomrern/skill-apk/releases/download/v1.3.0/VideoSkill-Studio.apk)**
 2. បើកឯកសារនោះ (បើសួរសិទ្ធិ សូមបើក **Allow from this source / Install unknown apps**)
 3. ចុច **Install** — ពេលមានកំណែថ្មីលើកក្រោយ App នឹងលោតសញ្ញា Update ឲ្យស្វ័យប្រវត្តិ!
