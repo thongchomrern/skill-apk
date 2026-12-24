@@ -1,0 +1,24 @@
+# Signing keys & secrets — NEVER commit these!
+*.keystore
+*.jks
+keystore.env
+.env
+*.env
+
+# Build artifacts & compiled binaries
+__pycache__/
+*.pyc
+build/
+*.apk
+*.aab
+*.idsig
+
+# Keep the root release checksum tracked, ignore other sha256 temp files
+*.sha256
+!/VideoSkill-Studio.apk.sha256
+
+# Runtime user data / temporary uploads
+videoskill-studio/data/
+videoskill-studio/static/downloads/*.apk
+videoskill-studio/static/downloads/*.sha256
+.DS_Store

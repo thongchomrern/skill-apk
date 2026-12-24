@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoSkill Studio — បំបែកវីដេអូទៅជា Skill បង្កើតវីដេអូ</title>
+  <meta name="description" content="បំបែកវីដេអូ ឬលីង Facebook, YouTube, TikTok ទៅជា Skill បង្កើតវីដេអូ (Blueprint, AI Prompts, SKILL.md) ដើម្បីប្រើបង្កើតវីដេអូថ្មីៗបានភ្លាមៗ។" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/png" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VideoSkill" />
+  <meta name="theme-color" content="#D94826" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="btn-brand-home" aria-label="VideoSkill Studio Home">
+        <span class="brand-mark" aria-hidden="true" style="padding:0;overflow:hidden;border:none;background:none;">
+          <img src="/assets/icon-192.png" alt="" width="34" height="34" style="display:block;border-radius:9px;" />
+        </span>
+        <span class="brand-name">VideoSkill <span class="brand-sub">Studio</span></span>
+      </button>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-view="extract" id="nav-extract">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="nav_extract">បំបែកវីដេអូ</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="library" id="nav-library">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="nav_library">បណ្ណាល័យ Skill</span>
+          <span class="nav-count" id="nav-skills-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="packs" id="nav-packs">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span data-i18n="nav_packs">គម្រោងវីដេអូ</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="settings" id="nav-settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav_settings">ការកំណត់</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="engine-status" id="engine-status" title="Analysis mode">
+          <span class="status-dot" id="engine-dot"></span>
+          <span id="engine-label">Local Studio</span>
+        </span>
+        <button type="button" class="lang-toggle" id="btn-lang-toggle" aria-label="Switch UI language">
+          ខ្មែរ / EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- ==================== VIEW 1: EXTRACT STUDIO ==================== -->
+    <section id="view-extract" class="view active">
+      <div class="hero-copy">
+        <h1 data-i18n="hero_title">បំបែកវីដេអូណាមួយ ទៅជា Skill បង្កើតវីដេអូ</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          ដាក់លីង YouTube, TikTok, Facebook ឬបង្ហោះឯកសារវីដេអូ ដើម្បីទាញយក Blueprint, AI Prompts, <code>SKILL.md</code> និងយកទៅបង្កើតវីដេអូថ្មីៗបានភ្លាមៗ។
+        </p>
+      </div>
+
+      <div class="studio-card extractor-shell">
+        <div class="segmented-tabs" role="tablist" aria-label="Video input method">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" id="tab-source-url" data-source="url">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span data-i18n="tab_url">ដាក់លីងវីដេអូ (Link)</span>
+          </button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" id="tab-source-upload" data-source="upload">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="tab_upload">បង្ហោះឯកសារវីដេអូ (File)</span>
+          </button>
+        </div>
+
+        <!-- URL INPUT PANEL -->
+        <form id="form-analyze-url" class="extractor-panel active">
+          <div class="url-field-wrap">
+            <input
+              type="url"
+              id="input-video-url"
+              class="url-input"
+              placeholder="https://www.tiktok.com/@...  ឬ  https://youtube.com/watch?v=...  ឬ  https://fb.watch/..."
+              autocomplete="off"
+              required
+            />
+            <span class="detected-chip hidden" id="detected-platform-chip"></span>
+          </div>
+
+          <div class="platform-hints">
+            <span class="plat-pill plat-youtube">YouTube</span>
+            <span class="plat-pill plat-tiktok">TikTok</span>
+            <span class="plat-pill plat-facebook">Facebook</span>
+            <span class="plat-pill plat-instagram">Instagram</span>
+            <span class="hint-text" data-i18n="hint_auto_detect">ស្គាល់ Platform ដោយស្វ័យប្រវត្តិ</span>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="input-url-title" data-i18n="lbl_title_opt">ចំណងជើង ឬឈ្មោះ Skill (ស្រេចចិត្ត)</label>
+              <input type="text" id="input-url-title" class="text-input" placeholder="ឧ. TikTok រីវីវកាហ្វេទឹកដោះគោ 35s" />
+            </div>
+            <div class="field-group">
+              <label for="input-url-duration" data-i18n="lbl_duration_opt">រយៈពេលប៉ាន់ស្មាន (វិនាទី)</label>
+              <input type="number" id="input-url-duration" class="text-input" min="0" max="3600" placeholder="0 = ស្វ័យប្រវត្តិ" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="input-url-style" data-i18n="lbl_video_style">ប្រភេទវីដេអូ / ស្ទីល (Video Type)</label>
+            <select id="input-url-style" class="select-input">
+              <option value="auto">✨ ស្វ័យប្រវត្តិ — ឲ្យកម្មវិធីស្គាល់ប្រភេទវីដេអូ</option>
+              <option value="3d_animation">🧊 3D មានចលនា (Pixar / Blender)</option>
+              <option value="2d_cartoon">🎨 គំនូរជីវចល 2D / Anime</option>
+              <option value="whiteboard_sketch">✏️ គំនូរដៃ / ចរចរ / Whiteboard</option>
+              <option value="stick_doodle">🖍️ គំនូរមនុស្សដំបង / Doodle</option>
+              <option value="motion_graphics">✨ Motion Graphics / Infographic</option>
+              <option value="claymation">🧱 តុក្កតាដីឥដ្ឋ / Stop-Motion</option>
+              <option value="isometric_3d">🎮 3D ហ្គេម / Isometric / Low-Poly</option>
+              <option value="ai_cinema">🎬 ភាពយន្ត AI ដូចពិត (Realistic AI)</option>
+              <option value="live_action">📹 វីដេអូថតផ្ទាល់ / មនុស្សពិត</option>
+              <option value="talking_head">🎙️ Talking Head / ពន្យល់មុខកាមេរ៉ា</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="input-url-notes" data-i18n="lbl_notes_opt">កំណត់ចំណាំ / Transcript / ស្ទីលដែលអ្នកចូលចិត្ត (ជួយឲ្យ Skill កាន់តែច្បាស់)</label>
+            <textarea id="input-url-notes" class="text-area" rows="2" placeholder="ឧ. វីដេអូ 3D មានចលនា ចាប់ផ្ដើមដោយសំណួរចាក់ដោត 3 វិនាទី កាត់ប្លង់លឿន ភ្លេង lo-fi ស្រទន់ និងបញ្ចប់ដោយ CTA..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <div class="mode-caption" id="url-mode-caption"></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-url">
+              <span data-i18n="btn_extract_skill">បំបែកជា Skill ឥឡូវ</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- FILE UPLOAD PANEL -->
+        <form id="form-analyze-upload" class="extractor-panel">
+          <div class="dropzone" id="video-dropzone">
+            <input type="file" id="input-video-file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v" class="sr-only" />
+            <label for="input-video-file" class="dropzone-idle" id="dropzone-idle" role="button" tabindex="0">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+              </div>
+              <p class="dropzone-title" data-i18n="drop_title">អូសទម្លាក់ឯកសារវីដេអូទីនេះ ឬចុចជ្រើសរើស</p>
+              <p class="dropzone-sub" data-i18n="drop_sub">MP4, MOV, WebM, MKV — កម្មវិធីនឹងទាញយក Keyframes, រយៈពេល, ខ្នាត Aspect Ratio និង Palette ពណ៌ពិតៗក្នុង Browser ភ្លាមៗ</p>
+              <span class="btn btn-secondary" id="btn-pick-file" data-i18n="btn_choose_video">ជ្រើសរើសវីដេអូ</span>
+            </label>
+
+            <div class="dropzone-loading hidden" id="dropzone-loading">
+              <div class="mini-spinner" aria-hidden="true"></div>
+              <p id="dropzone-loading-text">កំពុងអានឯកសារវីដេអូ...</p>
+            </div>
+
+            <div class="dropzone-preview hidden" id="dropzone-preview">
+              <div class="preview-meta-row">
+                <div>
+                  <strong id="preview-file-name">video.mp4</strong>
+                  <div class="preview-specs" id="preview-file-specs">—</div>
+                </div>
+                <div class="btn-row">
+                  <label for="input-video-file" class="btn btn-secondary btn-sm" id="btn-replace-file" data-i18n="btn_change_file">ប្តូរវីដេអូ</label>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-file" aria-label="Remove video">✕</button>
+                </div>
+              </div>
+              <div class="filmstrip" id="upload-filmstrip"></div>
+              <div class="palette-inline" id="upload-palette"></div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="input-upload-platform" data-i18n="lbl_target_plat">Platform គោលដៅ</label>
+              <select id="input-upload-platform" class="select-input">
+                <option value="tiktok">TikTok (9:16)</option>
+                <option value="facebook">Facebook Reels (9:16)</option>
+                <option value="youtube">YouTube (16:9 / Shorts)</option>
+                <option value="instagram">Instagram Reels</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="input-upload-title" data-i18n="lbl_title_opt">ចំណងជើង Skill (ស្រេចចិត្ត)</label>
+              <input type="text" id="input-upload-title" class="text-input" placeholder="ឧ. ស្ទីលកាត់ត Product Launch" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="input-upload-style" data-i18n="lbl_video_style">ប្រភេទវីដេអូ / ស្ទីល (Video Type)</label>
+            <select id="input-upload-style" class="select-input">
+              <option value="auto">✨ ស្វ័យប្រវត្តិ — ឲ្យកម្មវិធីស្គាល់ប្រភេទវីដេអូ</option>
+              <option value="3d_animation">🧊 3D មានចលនា (Pixar / Blender)</option>
+              <option value="2d_cartoon">🎨 គំនូរជីវចល 2D / Anime</option>
+              <option value="whiteboard_sketch">✏️ គំនូរដៃ / ចរចរ / Whiteboard</option>
+              <option value="stick_doodle">🖍️ គំនូរមនុស្សដំបង / Doodle</option>
+              <option value="motion_graphics">✨ Motion Graphics / Infographic</option>
+              <option value="claymation">🧱 តុក្កតាដីឥដ្ឋ / Stop-Motion</option>
+              <option value="isometric_3d">🎮 3D ហ្គេម / Isometric / Low-Poly</option>
+              <option value="ai_cinema">🎬 ភាពយន្ត AI ដូចពិត (Realistic AI)</option>
+              <option value="live_action">📹 វីដេអូថតផ្ទាល់ / មនុស្សពិត</option>
+              <option value="talking_head">🎙️ Talking Head / ពន្យល់មុខកាមេរ៉ា</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="input-upload-notes" data-i18n="lbl_notes_opt">កំណត់ចំណាំ / Transcript (ស្រេចចិត្ត)</label>
+            <textarea id="input-upload-notes" class="text-area" rows="2" placeholder="បញ្ជាក់ចំណុចពិសេសដែលអ្នកចង់ឲ្យ Skill រក្សាទុក..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <div class="mode-caption" id="upload-mode-caption"></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-upload">
+              <span data-i18n="btn_extract_skill">បំបែកជា Skill ឥឡូវ</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- EXTRACTION PROGRESS RAIL -->
+        <div class="progress-rail hidden" id="extract-progress">
+          <div class="progress-steps">
+            <div class="p-step" data-step="1"><span class="p-dot">1</span><span data-i18n="prog_1">អានព័ត៌មានវីដេអូ</span></div>
+            <div class="p-step" data-step="2"><span class="p-dot">2</span><span data-i18n="prog_2">ទាញរចនាសម្ព័ន្ធ & Hook</span></div>
+            <div class="p-step" data-step="3"><span class="p-dot">3</span><span data-i18n="prog_3">សរសេរ AI Prompts</span></div>
+            <div class="p-step" data-step="4"><span class="p-dot">4</span><span data-i18n="prog_4">បង្កើត SKILL.md</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAMPLE SKILLS PREVIEW -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="sample_heading">សាកល្បង Skill គំរូ</h2>
+            <p class="section-desc" data-i18n="sample_sub">ចុចលើ Skill ណាមួយ ដើម្បីមើល Blueprint, AI Prompts, SKILL.md និងសាកបង្កើតវីដេអូថ្មីភ្លាមៗ។</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-see-all-skills" data-i18n="btn_view_library">មើលទាំងអស់ →</button>
+        </div>
+        <div class="skills-grid" id="home-sample-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SKILL LIBRARY ==================== -->
+    <section id="view-library" class="view">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="library_title">បណ្ណាល័យ Skill របស់អ្នក</h1>
+          <p class="section-desc" data-i18n="library_sub">រាល់វីដេអូដែលអ្នកបានបំបែក ត្រូវបានរក្សាទុកទីនេះ ដើម្បីយកទៅប្រើបង្កើតវីដេអូថ្មីៗម្ដងហើយម្ដងទៀត។</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-lib-new" data-i18n="btn_new_extract">+ បំបែកវីដេអូថ្មី</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="input-lib-search" placeholder="ស្វែងរក Skill..." />
+        </div>
+        <div class="filter-pills" id="lib-filter-pills">
+          <button type="button" class="filter-pill active" data-platform="all">All</button>
+          <button type="button" class="filter-pill" data-platform="tiktok">TikTok</button>
+          <button type="button" class="filter-pill" data-platform="youtube">YouTube</button>
+          <button type="button" class="filter-pill" data-platform="facebook">Facebook</button>
+          <button type="button" class="filter-pill" data-platform="instagram">Instagram</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="library-grid"></div>
+      <div class="empty-state hidden" id="library-empty">
+        <p data-i18n="lib_empty">រកមិនឃើញ Skill ដែលត្រូវគ្នាទេ។</p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SKILL DETAIL STUDIO ==================== -->
+    <section id="view-detail" class="view">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-back-library">
+          ← <span data-i18n="btn_back">ត្រឡប់ក្រោយ</span>
+        </button>
+        <div class="export-group">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-md">SKILL.md</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">JSON</button>
+          <button type="button" class="btn btn-dark btn-sm" id="btn-export-zip">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btn_download_bundle">ទាញយក .ZIP</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="detail-header-card" class="detail-hero-card"></div>
+
+      <div class="studio-subtabs" role="tablist">
+        <button type="button" class="subtab-btn active" data-subtab="blueprint" id="subtab-blueprint" data-i18n="st_blueprint">រូបមន្ត (Blueprint)</button>
+        <button type="button" class="subtab-btn" data-subtab="prompts" id="subtab-prompts" data-i18n="st_prompts">AI Prompts</button>
+        <button type="button" class="subtab-btn" data-subtab="skillmd" id="subtab-skillmd">SKILL.md</button>
+        <button type="button" class="subtab-btn" data-subtab="generate" id="subtab-generate">
+          <span class="subtab-accent-dot"></span>
+          <span data-i18n="st_generate">ប្រើ Skill បង្កើតវីដេអូ</span>
+        </button>
+        <button type="button" class="subtab-btn" data-subtab="edit" id="subtab-edit" data-i18n="st_edit">កែសម្រួល</button>
+      </div>
+
+      <div id="detail-tab-body"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: GENERATED VIDEO PACKS ==================== -->
+    <section id="view-packs" class="view">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="packs_title">គម្រោងវីដេអូដែលបានបង្កើត</h1>
+          <p class="section-desc" data-i18n="packs_sub">Scripts, Storyboards និង AI Prompts ទាំងអស់ដែលអ្នកបានបង្កើតចេញពី Skill របស់អ្នក។</p>
+        </div>
+      </div>
+      <div id="packs-list" class="packs-list"></div>
+      <div class="empty-state hidden" id="packs-empty">
+        <p data-i18n="packs_empty">មិនទាន់មានគម្រោងវីដេអូនៅឡើយទេ។ សូមជ្រើសរើស Skill ណាមួយ ហើយចុច «ប្រើ Skill បង្កើតវីដេអូ»។</p>
+        <button type="button" class="btn btn-primary" id="btn-packs-go-lib" data-i18n="btn_open_library">ទៅបណ្ណាល័យ Skill</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: SETTINGS ==================== -->
+    <section id="view-settings" class="view">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="settings_title">ការកំណត់ AI & ឧបករណ៍វិភាគ</h1>
+          <p class="section-desc" data-i18n="settings_sub">កម្មវិធីអាចប្រើបានភ្លាមៗដោយមិនចាំបាច់ API Key។ បន្ថែម Gemini API Key ដើម្បីបើកការវិភាគវីដេអូកម្រិតខ្ពស់ដោយ AI (Multimodal Vision + Script)។</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="studio-card">
+          <h2 data-i18n="set_gemini_title">Gemini AI API Key (ស្រេចចិត្ត)</h2>
+          <p class="muted-copy" data-i18n="set_gemini_note">
+            Key ត្រូវបានរក្សាទុកតែក្នុង Browser (localStorage) របស់អ្នកប៉ុណ្ណោះ មិនត្រូវបានសរសេរទុកលើ Server ទេ។
+          </p>
+          <div class="field-group">
+            <label for="input-gemini-key">GEMINI_API_KEY</label>
+            <input type="password" id="input-gemini-key" class="text-input mono" placeholder="AIza..." autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="select-gemini-model" data-i18n="lbl_ai_model">AI Model</label>
+            <select id="select-gemini-model" class="select-input">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (លឿន & ចំណាយតិច)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (វិភាគស៊ីជម្រៅបំផុត)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-save-settings" data-i18n="btn_save_key">រក្សាទុក</button>
+            <button type="button" class="btn btn-secondary" id="btn-test-key" data-i18n="btn_test_key">សាកល្បង Key</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-key" data-i18n="btn_clear_key">លុប Key</button>
+          </div>
+          <p class="key-feedback hidden" id="key-feedback"></p>
+        </div>
+
+        <div class="studio-card">
+          <h2 data-i18n="set_diag_title">ស្ថានភាពឧបករណ៍ប្រព័ន្ធ</h2>
+          <div id="tool-diagnostics" class="diag-list"></div>
+          <div class="info-note">
+            <strong data-i18n="set_local_tip_title">គន្លឹះប្រើប្រាស់លីង Facebook / YouTube / TikTok៖</strong>
+            <p data-i18n="set_local_tip_body">នៅពេលតម្លើងកម្មវិធីនេះលើកុំព្យូទ័រផ្ទាល់ខ្លួន សូមតម្លើង <code>yt-dlp</code> និង <code>ffmpeg</code> ដើម្បីទាញយក Metadata និង Keyframes ពីលីងសង្គមបានពេញលេញបំផុត។</p>
+          </div>
+          <div class="creator-card">
+            <span class="creator-label">អ្នកបង្កើតកម្មវិធី</span>
+            <strong class="creator-name">ថុង ចំរើន</strong>
+            <a class="creator-phone" href="tel:098676781">098676781</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    VideoSkill Studio · បង្កើតដោយ <strong>ថុង ចំរើន</strong> · <a href="tel:098676781">098676781</a>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

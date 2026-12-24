@@ -1,0 +1,11 @@
+# Signing keys & secrets — NEVER commit these!
+*.keystore
+*.jks
+keystore.env
+
+# Build outputs
+build/
+*.apk
+*.aab
+*.sha256
+*.idsig
