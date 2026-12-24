@@ -1,0 +1,22 @@
+{
+  "app_name": "VideoSkill Studio",
+  "version_name": "1.2.2",
+  "version_code": 7,
+  "released_at": "2026-12-24",
+  "apk_url": "https://github.com/thongchomrern/skill-apk/releases/download/v1.2.2/VideoSkill-Studio.apk",
+  "apk_size_mb": 3.18,
+  "sha256": "491a28c90447ea36a5fcccb2eb407086d084e5c8fc103d016e3b417cb90f8cd2",
+  "force_update": false,
+  "changelog_km": [
+    "ភ្ជាប់ប្រព័ន្ធ Auto-Update ផ្ទាល់ជាមួយ GitHub (ឆែក & ទាញយកបានគ្រប់ទីកន្លែងតាម 4G/5G/Wi-Fi)",
+    "បន្ថែមប៊ូតុង Update នៅរបារខាងលើ និងផ្ទាំង Update នៅខាងលើបំផុតក្នុង Tab កំណត់",
+    "គាំទ្រ Share ឯកសារវីដេអូផ្ទាល់ (video/*), Export .SRT CapCut, AI TTS (.wav) & Backup/Restore (.json)",
+    "រួមបញ្ចូល Font ខ្មែរ Offline (Noto Sans Khmer) & Icon ថ្មី TC របស់ ថុង ចំរើន (098676781)"
+  ],
+  "changelog_en": [
+    "Connected live GitHub auto-update URL directly inside the APK (works anywhere on 4G/5G/Wi-Fi)",
+    "Added visible top-bar Update button and placed App Update card at top of Settings",
+    "Includes direct video/* share, CapCut .SRT export, Gemini AI TTS (.wav), and Backup/Restore (.json)",
+    "Bundles offline Noto Sans Khmer font and custom TC launcher icon"
+  ]
+}
